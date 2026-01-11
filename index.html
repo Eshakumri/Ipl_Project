@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IPL Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="home-container">
+        <!-- Centered search bar -->
+        <div class="search-section">
+            <h2>IPL Seasons</h2>
+            <p class="tagline">Celebrating the journey of IPL, season by season.</p>
+            
+            <input type="text" id="yearInput" placeholder="Search IPL Year...">
+            <div id="suggestions" class="suggestions-box"></div>
+        </div>
+
+        <!-- Background image -->
+        <div class="image-section">
+            <img src="{{ url_for('static', filename='bat_ball.jpg') }}" alt="Cricket Bat and Ball">
+        </div>
+    </div>
+
+    <script>
+        const years = [
+            {% for y in years %}
+                "{{ y['Year'] }}",
+            {% endfor %}
+        ];
+
+        const input = document.getElementById('yearInput');
+        const suggestionsBox = document.getElementById('suggestions');
+
+        // Show suggestions as you type
+        input.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            suggestionsBox.innerHTML = '';
+
+            if (query) {
+                const filtered = years.filter(y => y.toLowerCase().includes(query));
+                filtered.forEach(year => {
+                    const div = document.createElement('div');
+                    div.textContent = "IPL " + year;
+                    div.classList.add('suggestion-item');
+                    div.onclick = () => {
+                        window.location.href = "/season/" + year;  // ✅ redirect to season page
+                    };
+                    suggestionsBox.appendChild(div);
+                });
+            }
+        });
+
+        // Allow Enter key to redirect
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && this.value) {
+                window.location.href = "/season/" + this.value;  // ✅ redirect to season page
+            }
+        });
+    </script>
+</body>
+</html>

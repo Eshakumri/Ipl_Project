@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IPL {{ year['year'] }} Season</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="season-container">
+      <h2 class="season-title">IPL {{ year['year'] }} Season</h2>
+
+        <div class="content-box">
+            <!-- Teams -->
+            <div class="teams-section">
+                <h3>Teams</h3>
+                <ul>
+                    {% for team in teams %}
+                        <li>{{ team['team_name'] }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary-section">
+                <h3>Season Summary</h3>
+                {% if summary %}
+                    <p><strong>Most Runs:</strong> {{ summary['most_runs_player'] }}</p>
+                    <p><strong>Most Wickets:</strong> {{ summary['most_wickets_player'] }}</p>
+                    <p><strong>Player of the Tournament:</strong> {{ summary['player_of_tournament'] }}</p>
+                    <p><strong>Winner:</strong> {{ summary['winner'] }}</p>
+                {% else %}
+                    <p>No summary available for this season.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Back link -->
+        <div class="back-link">
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

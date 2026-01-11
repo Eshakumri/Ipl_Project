@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.home-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: center;       /* vertical center */
+  position: relative;
+  text-align: center;
+}
+
+.image-section img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1; /* image stays in background */
+}
+
+.search-section {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 25px;
+  border-radius: 10px;
+}
+
+#yearInput {
+  padding: 10px;
+  width: 250px;
+  border-radius: 5px;
+  border: 1px solid #333;
+}
+
+.suggestions-box {
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  max-height: 150px;
+  overflow-y: auto;
+  border-radius: 5px;
+}
+
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background: #f0f0f0;
+}
+
+/*for season page*/
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f8fc;
+  color: #333;
+}
+
+.season-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.season-title {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #0055a5;
+}
+
+.content-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.teams-section, .summary-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+.teams-section ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.teams-section li {
+  padding: 5px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.summary-section p {
+  margin: 8px 0;
+}
+
+.back-link {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.back-link a {
+  text-decoration: none;
+  color: #0055a5;
+  font-weight: bold;
+}
